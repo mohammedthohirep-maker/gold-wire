@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111612"><title>Gold Wire | Market News</title>
+<style>:root{color-scheme:dark;--bg:#101511;--panel:#19211b;--line:#303a30;--gold:#e8bd69;--text:#f3efe4;--muted:#a8b1a5;--green:#9adaac;font-family:Inter,Segoe UI,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#293225 0%,var(--bg) 48%);color:var(--text);min-height:100vh}
+.mast{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);background:#111812}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:23px;letter-spacing:-1px}.mark{border:1px solid #a78344;background:#302a1b;color:var(--gold);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-family:Georgia,serif;font-size:23px}
+small{display:block;font-size:9px;letter-spacing:1.8px;color:var(--muted);margin-top:1px}.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:13px}.status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px #9adaac66}
+main{max-width:1190px;margin:auto;padding:0 32px}.intro{padding:52px 0 30px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:2px}.eyebrow span{color:#7c765d}h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,76px);letter-spacing:-3px;line-height:1.05;font-weight:500;margin:13px 0}p{color:var(--muted);font-size:17px;margin:0 0 18px}.update{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 13px}button:hover,button:focus-visible{border-color:var(--gold)}#refresh{font-size:12px;color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}nav button{border-radius:24px;font-size:13px;padding:9px 16px;background:transparent;color:var(--muted)}nav button.active{background:var(--gold);color:#211b0c;border-color:var(--gold);font-weight:700}
+.toolbar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:29px 0 17px}h2{font-family:Georgia,serif;font-weight:500;font-size:34px;margin:4px 0 0;letter-spacing:-1px}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;color:var(--muted)}.search span{font-size:22px;line-height:1}.search input{width:170px;background:none;border:0;color:var(--text);outline:none;font-size:14px}
+#stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}.card.featured{grid-column:1/-1;background:linear-gradient(120deg,#302a1b,#1c241c 65%);border-color:#6b5935;padding:26px}.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.tag{color:var(--gold);background:#3b321e;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:650}.headline{color:var(--text);text-decoration:none;font-size:20px;line-height:1.35;font-weight:650;overflow-wrap:anywhere}.featured .headline{font-family:Georgia,serif;font-size:clamp(27px,3.5vw,42px);font-weight:500;max-width:900px}.headline:hover{text-decoration:underline;text-decoration-color:var(--gold)}.cardend{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:var(--muted);font-size:12px}.save{background:none;padding:4px 8px;color:var(--muted);font-size:18px}.save.saved{color:var(--gold)}#notice{color:var(--muted);font-size:14px;margin-bottom:10px}footer{border-top:1px solid var(--line);margin:32px 0 0;padding:20px 0 32px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:650px){main{padding:0 18px}.mast{height:65px}.intro{padding-top:30px}.toolbar{align-items:start;flex-direction:column}.search{width:100%}.search input{width:100%}#stories{grid-template-columns:1fr}.card,.card.featured{padding:18px}.status{font-size:11px}}
+</style></head>
+<body><header class="mast"><div class="brand"><span class="mark">Au</span><span>Gold Wire<small>MARKET INTELLIGENCE</small></span></div>
+<div class="status"><i></i><span id="status">Connecting</span></div></header>
+<main><section class="intro"><div class="eyebrow">THE GOLD BRIEFING <span> / </span> XAUUSD</div>
+<h1>Gold news, in focus.</h1><p>Fresh headlines on bullion and the forces moving the market.</p>
+<div class="update"><span id="updated">Waiting for first update</span><button id="refresh">↻ Refresh</button></div></section>
+<nav id="filters" aria-label="News categories"></nav>
+<section class="toolbar"><div><div class="eyebrow">NEWSROOM</div><h2 id="heading">Latest stories</h2></div>
+<label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search headlines" aria-label="Search headlines"></label></section>
+<div id="notice" role="status"></div><section id="stories" aria-live="polite"></section>
+<footer>Gold Wire · Headlines from public Google News RSS feeds. Open stories for full reporting. Feed availability and publication delays vary. Not a trading signal.</footer>
+</main><script type="module">const categories=['All news','Gold','Central banks','Inflation','Yields','Geopolitics','Saved'];
+const $=id=>document.getElementById(id);
+let selected='All news', data=null, busy=false;
+let saved=new Map();
+try { saved=new Map(JSON.parse(localStorage.getItem('goldwire-saved')||'[]')); } catch {}
+const time=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
+function age(date) {
+  const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(date))/60000));
+  if(minutes<1)return 'Just now';
+  if(minutes<60)return minutes+' min ago';
+  if(minutes<1440)return Math.floor(minutes/60)+' hr ago';
+  return Math.floor(minutes/1440)+' days ago';
+}
+function el(tag,cls,txt) {
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(txt)e.textContent=txt;
+  return e;
+}
+function filters() {
+  $('filters').replaceChildren();
+  for(const cat of categories) {
+    const b=el('button',cat===selected?'active':'',cat);
+    b.setAttribute('aria-pressed',String(cat===selected));
+    b.onclick=()=>{selected=cat;filters();render();};
+    $('filters').append(b);
+  }
+}
+function render() {
+  const q=$('search').value.trim().toLowerCase();
+  let items=selected==='Saved'?[...saved.values()]:data?.items||[];
+  if(selected!=='All news'&&selected!=='Saved') items=items.filter(x=>x.topics.includes(selected));
+  if(q) items=items.filter(x=>(x.title+' '+x.source).toLowerCase().includes(q));
+  $('heading').textContent=selected==='All news'?'Latest stories':selected;
+  const box=$('stories');box.replaceChildren();
+  for(const [i,item] of items.slice(0,100).entries()) {
+    const card=el('article','card'+(i===0&&selected==='All news'&&!q?' featured':''));
+    const meta=el('div','meta');
+    meta.append(el('span','tag',item.topics?.[0]||item.topic),el('span','',age(item.published)));
+    const a=el('a','headline',item.title);
+    a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
+    const end=el('div','cardend');
+    end.append(el('span','',item.source+' · '+time.format(new Date(item.published))));
+    const b=el('button','save'+(saved.has(item.url)?' saved':''),saved.has(item.url)?'★':'☆');
+    b.setAttribute('aria-label',saved.has(item.url)?'Remove saved story':'Save story');
+    b.onclick=()=>{if(saved.has(item.url))saved.delete(item.url);else saved.set(item.url,item);
+      try{localStorage.setItem('goldwire-saved',JSON.stringify([...saved]));}catch{} render();};
+    end.append(b);card.append(meta,a,end);box.append(card);
+  }
+  if(!items.length)box.append(el('p','',selected==='Saved'?'No saved stories yet.':'No matching headlines.'));
+}
+async function refresh() {
+  if(busy)return;
+  busy=true;$('refresh').disabled=true;$('status').textContent='Updating';
+  try {
+    const endpoint='./news.json';
+    const res=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(25000)});
+    if(!res.ok)throw Error('Feed unavailable');
+    const next=await res.json();
+    if(!Array.isArray(next.items)||!next.items.length)throw Error('No feed results');
+    data=next;
+    $('updated').textContent='Feed updated '+time.format(new Date(data.updated));
+    $('status').textContent=data.stale?'Cached feed':'Auto-refresh on';
+    $('notice').textContent=data.failed?.length?'Some feeds are temporarily unavailable.':'';
+    render();
+  } catch {
+    $('status').textContent='Feed unavailable';
+    $('notice').textContent='Could not refresh. Retrying automatically.';
+    if(!data)render();
+  } finally {busy=false;$('refresh').disabled=false;}
+}
+$('refresh').onclick=refresh;$('search').oninput=render;
+filters();refresh();setInterval(refresh,120000);
+</script></body></html>
+
