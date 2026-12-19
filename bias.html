@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111612"><title>Gold Bias | Gold Wire</title>
+<style>
+:root{color-scheme:dark;--bg:#101511;--panel:#19211b;--line:#354035;--gold:#e8bd69;--text:#f3efe4;--muted:#a8b1a5;--up:#9adaac;--down:#f2a39b;font-family:Inter,Segoe UI,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#293225,var(--bg) 48%);color:var(--text);min-height:100vh}
+header{border-bottom:1px solid var(--line);background:#111812;padding:14px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750}.mark{border:1px solid #a78344;background:#302a1b;color:var(--gold);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;font-family:Georgia,serif}
+a{color:var(--gold);text-underline-offset:3px}a:hover{color:var(--text)}header a{text-decoration:none;font-size:14px}
+main{max-width:1050px;margin:auto;padding:32px 24px 48px}.eyebrow{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:1.7px}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-1px}h1{font-size:clamp(44px,7vw,72px);margin:8px 0;line-height:1.05}h2{font-size:30px;margin:0 0 12px}
+p{line-height:1.55;margin:0 0 12px}.muted,.small{color:var(--muted)}.small{font-size:12px;line-height:1.55}
+.periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.period,.box{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:20px;min-width:0}
+.period{cursor:pointer;text-align:left;color:var(--text);font:inherit}.period[aria-pressed=true]{border-color:#aa8646;background:linear-gradient(140deg,#332b1b,#1b241b)}
+.period strong{display:block;font-size:26px;margin:6px 0}.period span{display:block;font-size:13px;color:var(--muted)}
+.bullish{color:var(--up)}.bearish{color:var(--down)}.mixed,.unclear{color:var(--gold)}
+.box{margin:14px 0}.evidence,.data-grid{display:grid;gap:10px}.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#171e18;overflow-wrap:anywhere}
+.item h3{font-size:17px;margin:7px 0;line-height:1.35}.item p{font-size:14px;margin:0 0 8px}.tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+.data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.number{font-size:23px;font-weight:700;margin:5px 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+details summary{cursor:pointer;color:var(--gold);font-weight:650}ul{padding-left:20px;line-height:1.6}footer{padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:700px){main{padding:22px 15px 36px}.period,.box{padding:14px}.evidence,.data-grid{grid-template-columns:1fr}.periods{gap:8px}.period strong{font-size:22px}}
+</style></head><body>
+<header><div class="brand"><span class="mark">Au</span>Gold Wire</div><a href="./">← News home</a></header>
+<main>
+<div class="eyebrow">GOLD WIRE · NEWS ANALYSIS</div>
+<h1>Gold bias</h1>
+<p class="muted">A simple look at news that may help or hurt gold. This is a news view, not a price forecast.</p>
+<div id="updated" class="small" role="status">Loading the latest update…</div>
+<div class="periods" aria-label="Choose a time period">
+<button class="period" id="day" aria-pressed="true"><span>Last 24 hours</span><strong id="day-label">Loading</strong><span>Daily view</span></button>
+<button class="period" id="week" aria-pressed="false"><span>Last 7 days</span><strong id="week-label">Loading</strong><span>Weekly view</span></button>
+</div>
+<section class="box"><div class="eyebrow" id="period-name">DAILY VIEW</div><h2>Why this view?</h2>
+<p id="summary" class="muted">Loading news and data.</p><div id="evidence" class="evidence"></div></section>
+<section class="box"><div class="eyebrow">ECONOMIC DATA</div><h2>Latest numbers</h2>
+<p class="small">These are the latest available observations. Some are monthly or quarterly. The date is the period shown by the source.</p>
+<div id="data" class="data-grid"></div></section>
+<section class="box"><div class="eyebrow">SOURCE READING</div><h2>Recent headlines</h2>
+<p class="small">Open a headline to read the full story. Only some headlines give a clear direction.</p>
+<div id="headlines" class="evidence"></div></section>
+<section class="box"><details><summary>How is the view made?</summary>
+<ul><li>Bullish means the selected news leans toward gold rising. Bearish means it leans toward gold falling.</li>
+<li>Mixed means the signals are weak or point both ways. Unclear means there is too little clear evidence.</li>
+<li>We check recent headlines about gold, the dollar, bond yields, US rates, inflation, jobs, growth, conflict and central bank gold buying.</li>
+<li>Recent dollar and bond yield changes can also count. Each topic has limited weight so repeated headlines do not dominate.</li>
+<li>Monthly and quarterly data give background. They affect the view only when a headline clearly says the result was above or below expectations.</li>
+<li>News can be late, incomplete or wrong. These simple rules can miss context. Gold can move the other way.</li></ul>
+<p class="small">Data sources include <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, the <a href="https://www.bls.gov/" target="_blank" rel="noopener">US Bureau of Labor Statistics</a>, the <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener">Federal Reserve</a> and linked news publishers.</p>
+</details></section>
+<footer class="small">For information only. No signal guarantees a profit. Updates depend on source availability and the hosting schedule.</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const link=(text,url)=>{const a=make('a','',text);try{const u=new URL(url);if(u.protocol==='https:')a.href=u.href;}catch{}a.target='_blank';a.rel='noopener noreferrer';return a};
+let data=null,period='day';
+const descriptions={
+ DGS10:'Higher yields can make bonds more attractive than gold.',
+ DFII10:'Real yield is the bond yield after expected inflation. Higher real yields can weigh on gold.',
+ DTWEXBGS:'A stronger dollar can make gold cost more for buyers using other currencies.',
+ FEDFUNDS:'This is the average US short-term policy rate for the month.',
+ CPIAUCSL:'This shows how much US consumer prices changed over a year.',
+ PCEPI:'This is another measure of US inflation that the Fed watches.',
+ UNRATE:'This shows the share of the US labor force without a job.',
+ PAYEMS:'This shows the change in US payroll jobs from the prior month.',
+ GDPC1:'This shows how fast the US economy grew at an annual rate.'
+};
+function render(){
+ if(!data)return;
+ for(const k of ['day','week']){
+  $(k).setAttribute('aria-pressed',String(k===period));
+  $(k+'-label').textContent=data[k]?.label||'Unclear';
+  $(k+'-label').className=(data[k]?.label||'unclear').toLowerCase();
+ }
+ const view=data[period]||{label:'Unclear',evidence:[]};
+ $('period-name').textContent=period==='day'?'DAILY VIEW':'WEEKLY VIEW';
+ const summary={Bullish:'The selected signals lean toward support for gold. This may change quickly.',Bearish:'The selected signals lean against gold. This may change quickly.',Mixed:'The signals are weak or point in different directions.',Unclear:'There is not enough clear evidence to give a direction.'};
+ $('summary').textContent=summary[view.label]||summary.Unclear;
+ const box=$('evidence');box.replaceChildren();
+ for(const e of view.evidence||[]){
+  const card=make('article','item'),side=e.side>0?'Bullish':'Bearish';
+  card.append(make('div','tag',e.factor+' · '+side),make('h3','',e.title),make('p','',e.why),
+    link(e.source+' · '+new Date(e.published).toLocaleDateString(),e.url));box.append(card);
+ }
+ if(!box.children.length)box.append(make('p','muted','No clear directional items in this period.'));
+ const nums=$('data');nums.replaceChildren();
+ for(const s of data.series||[]){
+  const card=make('article','item');
+  card.append(make('div','tag',s.name),make('div','number',s.value+' '+s.unit),
+    make('p','',descriptions[s.id]||''),link('FRED · '+s.date,s.url));nums.append(card);
+ }
+ if(!nums.children.length)nums.append(make('p','muted','Economic data is temporarily unavailable.'));
+ const news=$('headlines');news.replaceChildren();
+ const cutoff=Date.now()-(period==='day'?24:168)*3600000;
+ for(const h of (data.headlines||[]).filter(x=>Date.parse(x.published)>=cutoff).slice(0,30)){
+  const card=make('article','item');card.append(make('div','tag',h.topic),make('h3','',h.title),
+   link(h.source+' · '+new Date(h.published).toLocaleDateString(),h.url));news.append(card);
+ }
+ if(!news.children.length)news.append(make('p','muted','No recent headlines are available.'));
+}
+for(const k of ['day','week'])$(k).onclick=()=>{period=k;render()};
+async function load(){
+ try{
+  const r=await fetch('./bias.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error();data=await r.json();
+  const age=Date.now()-Date.parse(data.updated);
+  $('updated').textContent='Updated '+new Date(data.updated).toLocaleString()+
+    (age>3*3600000?' · Data may be stale.':'')+
+    (data.feedsAvailable<data.feedsTotal?' · Some news feeds are unavailable.':'');
+  if(age>3*3600000){data.day={label:'Unclear',evidence:[]};data.week={label:'Unclear',evidence:[]};}
+  render();
+ }catch{$('updated').textContent='The latest update is unavailable. Please try again later.';
+  $('day-label').textContent=$('week-label').textContent='Unclear';$('summary').textContent='No current data is available.';}
+}
+load();setInterval(load,120000);
+</script></body></html>
