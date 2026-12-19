@@ -159,17 +159,33 @@ async function main() {
     const key=x.title.toLowerCase().replace(/\W+/g,' ').trim();
     if(seen.has(key))return false;seen.add(key);return true;
   });
-  const data=[];
+  let cached={series:[],seriesChecked:{}};
+  try{
+    const res=await fetch('https://mohammedthohirep-maker.github.io/gold-wire/bias.json?t='+now,
+      {signal:AbortSignal.timeout(6000)});
+    if(res.ok)cached=await res.json();
+  }catch{}
+  const data=[],seriesChecked={};
   for(const config of series){
+    const id=config[0], old=cached.series?.find(s=>s.id===id);
+    const checked=cached.seriesChecked?.[id]||Date.parse(cached.updated)||0;
+    const interval=['DGS10','DFII10','DTWEXBGS'].includes(id)?3*3600000:24*3600000;
+    if(old&&checked>0&&now-checked<interval){
+      data.push(old);seriesChecked[id]=checked;continue;
+    }
     try{
-      const url='https://fred.stlouisfed.org/graph/fredgraph.csv?'+new URLSearchParams({id:config[0],cosd:new Date(now-730*86400000).toISOString().slice(0,10)});
+      const url='https://fred.stlouisfed.org/graph/fredgraph.csv?'+new URLSearchParams({id,cosd:new Date(now-730*86400000).toISOString().slice(0,10)});
       const result=summarizeSeries(await get(url),config);
-      if(result)data.push(result);
-    }catch(e){console.log(config[0],e.message);}
+      if(result){data.push(result);seriesChecked[id]=now;}
+      else if(old){data.push(old);seriesChecked[id]=checked;}
+    }catch(e){
+      console.log(id,e.message);
+      if(old){data.push(old);seriesChecked[id]=checked;}
+    }
     await new Promise(resolve=>setTimeout(resolve,1000));
   }
   await writeFile('site/bias.json',JSON.stringify({updated:new Date(now).toISOString(),
-    day:outlook(items,24,now,data),week:outlook(items,168,now,data),series:data,
+    day:outlook(items,24,now,data),week:outlook(items,168,now,data),series:data,seriesChecked,
     headlines:items.filter(x=>Date.parse(x.published)>=now-168*3600000).slice(0,100),
     feedsAvailable:feeds.filter(x=>x.length).length,feedsTotal:feeds.length}));
 }
