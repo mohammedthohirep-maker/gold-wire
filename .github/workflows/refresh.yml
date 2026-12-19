@@ -24,7 +24,7 @@ jobs:
       - name: Build news
         run: |
           mkdir site
-          cp index.html site/index.html && cp bias.html site/bias.html && node bias.mjs
+          cp index.html site/index.html && cp bias.html site/bias.html && cp journal.html site/journal.html && node bias.mjs
           node --input-type=module <<'NODE'
           const topics = {
             Gold: '("gold price" OR XAUUSD OR "gold bullion")',
