@@ -15,41 +15,35 @@ nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid v
 </style></head>
 <body><header class="mast"><div class="brand"><span class="mark">Au</span><span>Gold Wire<small>MARKET INTELLIGENCE</small></span></div>
 <div class="status"><i></i><span id="status">Connecting</span></div></header>
-<main><style>.gw-market .gw-card{min-height:230px;display:flex;flex-direction:column}.gw-market .gw-link{margin-top:auto;padding:5px 2px}.gw-market .gw-details{margin:0 20px 14px;border:1px solid #394338;border-radius:12px;background:#1b231b;padding:12px}.gw-market .gw-details summary{color:var(--gold);cursor:pointer;font-size:13px;font-weight:650}</style>
-<section class="gw-market" aria-labelledby="gw-market-title">
+<main><style>.gw-market .gw-card{min-height:230px;display:flex;flex-direction:column}.gw-market .gw-link{margin-top:auto;padding:5px 2px}.gw-market .gw-details{margin:0 20px 14px;border:1px solid #394338;border-radius:12px;background:#1b231b;padding:12px}.gw-market .gw-details summary{color:var(--gold);cursor:pointer;font-size:13px;font-weight:650}</style><section class="gw-market" aria-labelledby="gw-market-title">
 <style>
 .gw-market{padding:28px 0 22px;border-bottom:1px solid var(--line)}
 .gw-market .gw-panel{border:1px solid #3b4537;border-radius:20px;background:linear-gradient(135deg,#20291e,#151c16 65%);box-shadow:0 14px 36px #0003;overflow:hidden}
-.gw-market .gw-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 22px 17px;border-bottom:1px solid #354033}
-.gw-market .gw-kicker{font-size:10px;letter-spacing:2px;font-weight:750;color:var(--gold)}
+.gw-market .gw-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px;border-bottom:1px solid #354033}
+.gw-market .gw-kicker,.gw-market .gw-type{font-size:10px;letter-spacing:1.5px;font-weight:750;color:var(--gold);text-transform:uppercase}
 .gw-market h2{font-family:Georgia,serif;font-size:clamp(29px,4vw,42px);line-height:1.1;margin:5px 0 0;color:var(--text)}
 .gw-market .gw-badge{border:1px solid #615334;background:#342c1c;color:#f0cb83;border-radius:20px;padding:7px 12px;font-size:11px;white-space:nowrap}
-.gw-market .gw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 20px}
-.gw-market .gw-card{min-width:0;border:1px solid #394338;border-radius:13px;background:#1b231b;overflow:hidden;padding:12px 10px 7px;--tv-widget-background-color:transparent;--tv-widget-text-color:#e9e9df;--tv-widget-price-text-color:#f4efe2;--tv-widget-accent-color:#e8bd69;--tv-widget-font-family:Inter,Segoe UI,system-ui,sans-serif}
-.gw-market .gw-card:hover{border-color:#8a7449}
+.gw-market .gw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 20px}
+.gw-market .gw-card{min-width:0;border:1px solid #394338;border-radius:13px;background:#1b231b;padding:14px 12px 8px;display:flex;flex-direction:column;min-height:215px;--tv-widget-background-color:transparent;--tv-widget-text-color:#e9e9df;--tv-widget-price-text-color:#f4efe2;--tv-widget-accent-color:#e8bd69}
 .gw-market .gw-card.gold{border-color:#80683d;background:linear-gradient(145deg,#322b1b,#1c231a)}
-.gw-market .gw-type{padding:0 4px;color:#b9ad8f;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
-.gw-market tv-tickers{display:block;width:100%;margin-top:4px;min-height:60px}
-.gw-market .gw-link{display:inline-block;margin:4px;color:var(--gold);font-size:11px;text-decoration:none}
+.gw-market tv-tickers{display:block;width:100%;margin-top:4px}
+.gw-market .gw-link{margin-top:auto;padding:5px 2px;color:var(--gold);font-size:12px;text-decoration:none}
 .gw-market .gw-link:hover{text-decoration:underline}
+.gw-market .gw-details{margin:0 20px 14px;border:1px solid #394338;border-radius:12px;background:#1b231b;padding:12px}
+.gw-market .gw-details summary{color:var(--gold);cursor:pointer;font-size:13px;font-weight:650}
 .gw-market .gw-foot{padding:0 22px 17px;color:var(--muted);font-size:12px;line-height:1.5}
-@media(max-width:900px){.gw-market .gw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.gw-market{padding-top:18px}.gw-market .gw-head{padding:17px 14px 14px}.gw-market .gw-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 10px;gap:8px}.gw-market .gw-card{padding:9px 5px 5px}.gw-market .gw-foot{padding:0 14px 14px}.gw-market .gw-badge{font-size:10px;padding:6px 8px}}
+@media(max-width:650px){.gw-market{padding-top:18px}.gw-market .gw-head{padding:16px 14px}.gw-market .gw-grid{padding:12px 10px;gap:8px}.gw-market .gw-card{padding:10px 6px 6px}.gw-market .gw-foot{padding:0 14px 14px}.gw-market .gw-details{margin:0 10px 12px}.gw-market .gw-badge{font-size:10px;padding:6px 8px}}
 @media(max-width:360px){.gw-market .gw-grid{grid-template-columns:1fr}}
 </style>
-<div class="gw-panel"><div class="gw-head"><div><div class="gw-kicker">MARKET MONITOR</div><h2 id="gw-market-title">Market watch</h2></div><span class="gw-badge">7 instruments</span></div>
+<div class="gw-panel"><div class="gw-head"><div><div class="gw-kicker">MARKET MONITOR</div><h2 id="gw-market-title">Market watch</h2></div><span class="gw-badge">2 instruments</span></div>
 <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-tickers.js"></script>
-<div class="gw-grid"><article class="gw-card gold"><div class="gw-type">Metal</div><tv-tickers symbols="TVC:GOLD" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/TVC-GOLD/" target="_blank" rel="noopener noreferrer">Gold ↗</a></article>
-<article class="gw-card"><div class="gw-type">Currency index</div><tv-tickers symbols="TVC:DXY" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/TVC-DXY/" target="_blank" rel="noopener noreferrer">US Dollar Index ↗</a></article>
-<article class="gw-card"><div class="gw-type">Energy</div><tv-tickers symbols="OPO:WTIUSD" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/OPO-WTIUSD/" target="_blank" rel="noopener noreferrer">WTI Crude ↗</a></article>
-<article class="gw-card"><div class="gw-type">Crypto</div><tv-tickers symbols="CRYPTO:ETHUSD" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/CRYPTO-ETHUSD/" target="_blank" rel="noopener noreferrer">Ethereum ↗</a></article>
-<article class="gw-card"><div class="gw-type">Economic data</div><tv-tickers symbols="ECONOMICS:USCPI" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/ECONOMICS-USCPI/" target="_blank" rel="noopener noreferrer">US CPI ↗</a></article>
-<article class="gw-card"><div class="gw-type">Treasury yield</div><tv-tickers symbols="TVC:US10Y" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/TVC-US10Y/" target="_blank" rel="noopener noreferrer">US 10Y Yield ↗</a></article>
-<article class="gw-card"><div class="gw-type">Crypto</div><tv-tickers symbols="BYBIT:BTCUSDT" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/BYBIT-BTCUSDT/" target="_blank" rel="noopener noreferrer">Bitcoin ↗</a></article></div>
-<details class="gw-details"><summary>Full TradingView quote table</summary><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":330,"symbolsGroups":[{"name":"My watchlist","originalName":"Indices","symbols":[{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:DXY","displayName":"US Dollar Index"},{"name":"OPO:WTIUSD","displayName":"WTI Crude"},{"name":"CRYPTO:ETHUSD","displayName":"Ethereum"},{"name":"ECONOMICS:USCPI","displayName":"US CPI"},{"name":"TVC:US10Y","displayName":"US 10Y Yield"},{"name":"BYBIT:BTCUSDT","displayName":"Bitcoin"}]}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"locale":"en"}</script></div></details>
-<div class="gw-foot">Quotes provided by TradingView. Availability and delays vary by market. CPI updates on release. Your list is a snapshot.</div></div>
+<div class="gw-grid">
+<article class="gw-card gold"><div class="gw-type">Metal</div><tv-tickers symbols="TVC:GOLD" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/TVC-GOLD/" target="_blank" rel="noopener noreferrer">Gold ↗</a></article>
+<article class="gw-card"><div class="gw-type">Crypto</div><tv-tickers symbols="BYBIT:BTCUSDT" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/BYBIT-BTCUSDT/" target="_blank" rel="noopener noreferrer">Bitcoin ↗</a></article>
+</div>
+<details class="gw-details"><summary>Full TradingView quote table</summary><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":160,"symbolsGroups":[{"name":"Market watch","originalName":"Indices","symbols":[{"name":"TVC:GOLD","displayName":"Gold"},{"name":"BYBIT:BTCUSDT","displayName":"Bitcoin"}]}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"locale":"en"}</script></div></details>
+<div class="gw-foot">Quotes provided by TradingView. Availability and delays vary by market.</div></div>
 </section>
-
 <section class="intro"><div class="eyebrow">THE GOLD BRIEFING <span> / </span> XAUUSD</div>
 <h1>Gold news, in focus.</h1><p>Fresh headlines on bullion and the forces moving the market.</p>
 <div class="update"><span id="updated">Waiting for first update</span><button id="refresh">↻ Refresh</button></div></section>
