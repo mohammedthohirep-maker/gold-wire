@@ -49,12 +49,12 @@ const uncertain=/\b(could|might|may|will|forecast|forecasts|outlook|prediction|p
 // Narrow headline rules. A topic gets at most one vote in each direction.
 export function classify(title,topic) {
   const t=title.toLowerCase();
-  if(uncertain.test(t)||/technical analysis|chart|support level|resistance level|buy signal|sell signal/.test(t))return null;
+  if(uncertain.test(t)||/technical analysis|chart|support level|resistance level|buy signal|sell signal|little changed|unchanged|dollar-driven|last year|this year|months ago|year ago/.test(t))return null;
   const rules=[
-    ['Dollar', /(?:dollar(?: index)?|\bdxy\b).{0,35}\b(rises?|rose|rallies|rally|gains?|strengthens?|climbs?|surges?|higher)\b/, -1,'A stronger dollar can make gold cost more for buyers using other currencies.'],
-    ['Dollar', /(?:dollar(?: index)?|\bdxy\b).{0,35}\b(falls?|fell|drops?|weakens?|slips?|sinks?|lower)\b/, 1,'A weaker dollar can make gold cheaper for buyers using other currencies.'],
-    ['Yields', /(?:treasury yields?|bond yields?|real yields?|10.year yield).{0,35}\b(rises?|rose|climbs?|surges?|gains?|higher|jumps?)\b/, -1,'Higher bond yields can make bonds more attractive than gold.'],
-    ['Yields', /(?:treasury yields?|bond yields?|real yields?|10.year yield).{0,35}\b(falls?|fell|drops?|slips?|lower|sinks?|declines?)\b/, 1,'Lower bond yields can make gold more attractive.'],
+    ['Dollar', /\b(?:us dollar index|dollar index|dxy)\s+(?:is |was )?(?:rises?|rose|rallies|gains?|strengthens?|climbs?|surges?|higher)\b/, -1,'A stronger dollar can make gold cost more for buyers using other currencies.'],
+    ['Dollar', /\b(?:us dollar index|dollar index|dxy)\s+(?:is |was )?(?:falls?|fell|drops?|weakens?|slips?|sinks?|lower)\b/, 1,'A weaker dollar can make gold cheaper for buyers using other currencies.'],
+    ['Yields', /\b(?:u\.?s\.? )?(?:treasury yields?|real yields?|10.year treasury yield)\s+(?:are |were |is |was )?(?:rises?|rose|climbs?|surges?|gains?|higher|jumps?)\b/, -1,'Higher bond yields can make bonds more attractive than gold.'],
+    ['Yields', /\b(?:u\.?s\.? )?(?:treasury yields?|real yields?|10.year treasury yield)\s+(?:are |were |is |was )?(?:falls?|fell|drops?|slips?|lower|sinks?|declines?)\b/, 1,'Lower bond yields can make gold more attractive.'],
     ['Rates', /(?:fed|federal reserve|fomc).{0,35}\b(raises? rates|rate hike|hikes? rates|raises? interest rates|rate increase)\b/, -1,'Higher US rates can make holding gold less attractive.'],
     ['Rates', /(?:fed|federal reserve|fomc).{0,35}\b(cuts? rates|rate cut|lowers? rates|cuts? interest rates|rate reduction)\b/, 1,'Lower US rates can make holding gold more attractive.'],
     ['Inflation', /(?:inflation|cpi|pce|producer prices).{0,35}\b(hotter than expected|above expectations|beats forecasts|higher than expected)\b/, -1,'Hotter inflation can make markets expect higher rates.'],
@@ -67,8 +67,6 @@ export function classify(title,topic) {
     ['Safety', /(?:war|conflict|tensions|fighting).{0,25}\b(ease|eases|fall|falls|decrease|decreases|de-escalates?)\b/, -1,'Less conflict can reduce demand for gold as a safe place.'],
     ['Growth', /(?:gdp|economic growth|retail sales).{0,30}\b(beat expectations|above expectations|stronger than expected)\b/, -1,'Strong US growth can make rate cuts less likely.'],
     ['Growth', /(?:gdp|economic growth|retail sales).{0,30}\b(miss expectations|below expectations|weaker than expected)\b/, 1,'Weak US growth can make rate cuts more likely.'],
-    ['Gold', /\bgold(?: prices?| bullion)?\b.{0,20}\b(rises?|rose|rallies|gains?|climbs?|surges?|higher)\b/, 1,'The headline says gold rose. This describes a move that already happened.'],
-    ['Gold', /\bgold(?: prices?| bullion)?\b.{0,20}\b(falls?|fell|drops?|slips?|sinks?|lower|declines?)\b/, -1,'The headline says gold fell. This describes a move that already happened.']
   ];
   for(const [factor,re,side,why] of rules)if(re.test(t))return {factor,side,why};
   return null;
@@ -118,7 +116,7 @@ export function outlook(items,hours,now=Date.now(),data=[]) {
   for(const s of data) {
     if(!['DFII10','DGS10','DTWEXBGS'].includes(s.id))continue;
     const age=(now-Date.parse(s.date))/86400000;
-    if(age<0||age>(hours===24?4:10))continue;
+    if(age<0||age>(hours===24?1:7))continue;
     const delta=hours===24?s.dayChange:s.weekChange;
     if(delta===null||!Number.isFinite(delta))continue;
     const isDollar=s.id==='DTWEXBGS', factor=isDollar?'Dollar':'Yields';
@@ -161,12 +159,15 @@ async function main() {
     const key=x.title.toLowerCase().replace(/\W+/g,' ').trim();
     if(seen.has(key))return false;seen.add(key);return true;
   });
-  const data=(await Promise.all(series.map(async config=>{
+  const data=[];
+  for(const config of series){
     try{
       const url='https://fred.stlouisfed.org/graph/fredgraph.csv?'+new URLSearchParams({id:config[0],cosd:new Date(now-730*86400000).toISOString().slice(0,10)});
-      return summarizeSeries(await get(url),config);
-    }catch(e){console.log(config[0],e.message);return null;}
-  }))).filter(Boolean);
+      const result=summarizeSeries(await get(url),config);
+      if(result)data.push(result);
+    }catch(e){console.log(config[0],e.message);}
+    await new Promise(resolve=>setTimeout(resolve,1000));
+  }
   await writeFile('site/bias.json',JSON.stringify({updated:new Date(now).toISOString(),
     day:outlook(items,24,now,data),week:outlook(items,168,now,data),series:data,
     headlines:items.filter(x=>Date.parse(x.published)>=now-168*3600000).slice(0,100),
