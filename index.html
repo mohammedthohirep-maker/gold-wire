@@ -15,7 +15,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid v
 </style></head>
 <body><header class="mast"><div class="brand"><span class="mark">Au</span><span>Gold Wire<small>MARKET INTELLIGENCE</small></span></div>
 <div class="status"><i></i><span id="status">Connecting</span></div></header>
-<main><section class="gw-market" aria-labelledby="gw-market-title">
+<main><style>.gw-market .gw-card{min-height:230px;display:flex;flex-direction:column}.gw-market .gw-link{margin-top:auto;padding:5px 2px}.gw-market .gw-details{margin:0 20px 14px;border:1px solid #394338;border-radius:12px;background:#1b231b;padding:12px}.gw-market .gw-details summary{color:var(--gold);cursor:pointer;font-size:13px;font-weight:650}</style>
+<section class="gw-market" aria-labelledby="gw-market-title">
 <style>
 .gw-market{padding:28px 0 22px;border-bottom:1px solid var(--line)}
 .gw-market .gw-panel{border:1px solid #3b4537;border-radius:20px;background:linear-gradient(135deg,#20291e,#151c16 65%);box-shadow:0 14px 36px #0003;overflow:hidden}
@@ -45,6 +46,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid v
 <article class="gw-card"><div class="gw-type">Economic data</div><tv-tickers symbols="ECONOMICS:USCPI" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/ECONOMICS-USCPI/" target="_blank" rel="noopener noreferrer">US CPI ↗</a></article>
 <article class="gw-card"><div class="gw-type">Treasury yield</div><tv-tickers symbols="TVC:US10Y" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/TVC-US10Y/" target="_blank" rel="noopener noreferrer">US 10Y Yield ↗</a></article>
 <article class="gw-card"><div class="gw-type">Crypto</div><tv-tickers symbols="BYBIT:BTCUSDT" direction="vertical" hide-chart theme="dark" transparent></tv-tickers><a class="gw-link" href="https://www.tradingview.com/symbols/BYBIT-BTCUSDT/" target="_blank" rel="noopener noreferrer">Bitcoin ↗</a></article></div>
+<details class="gw-details"><summary>Full TradingView quote table</summary><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":330,"symbolsGroups":[{"name":"My watchlist","originalName":"Indices","symbols":[{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:DXY","displayName":"US Dollar Index"},{"name":"OPO:WTIUSD","displayName":"WTI Crude"},{"name":"CRYPTO:ETHUSD","displayName":"Ethereum"},{"name":"ECONOMICS:USCPI","displayName":"US CPI"},{"name":"TVC:US10Y","displayName":"US 10Y Yield"},{"name":"BYBIT:BTCUSDT","displayName":"Bitcoin"}]}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"locale":"en"}</script></div></details>
 <div class="gw-foot">Quotes provided by TradingView. Availability and delays vary by market. CPI updates on release. Your list is a snapshot.</div></div>
 </section>
 
